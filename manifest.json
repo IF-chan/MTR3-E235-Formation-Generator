@@ -1,0 +1,87 @@
+{
+  "format_version": 4,
+  "minecraft_target": "1.20.1",
+  "mtr_target": "3.2.2",
+  "tokens": {
+    "TCF": {
+      "role": "tc_front",
+      "label": "原版短窗前头车"
+    },
+    "TCFN": {
+      "role": "tc_front_normal",
+      "label": "正常长窗前头车（车头外移至-160）"
+    },
+    "T": {
+      "role": "t",
+      "label": "拖车/普通中间车"
+    },
+    "M": {
+      "role": "t",
+      "label": "无受电弓电动车（视觉同T）"
+    },
+    "MP1F": {
+      "role": "mp",
+      "label": "单受电弓，靠TCF端"
+    },
+    "MP1R": {
+      "role": "mp",
+      "label": "单受电弓，靠TCB端"
+    },
+    "MP2": {
+      "role": "mp",
+      "label": "双受电弓电动车"
+    },
+    "MP": {
+      "alias": "MP2"
+    },
+    "M'": {
+      "alias": "MP2"
+    },
+    "TCBN": {
+      "role": "tc_back_normal",
+      "label": "正常长窗后头车（车头外移至+160）"
+    },
+    "TCB": {
+      "role": "tc_back",
+      "label": "原版短窗后头车"
+    },
+    "TCF-N": {
+      "alias": "TCFN"
+    },
+    "TCB-N": {
+      "alias": "TCBN"
+    }
+  },
+  "liveries": {
+    "yamanote": {
+      "texture": "assets/textures/yamanote.png",
+      "default_name": "JR East E235-0 - Yamanote Line",
+      "default_color": "4DFF00",
+      "series": "E235-0"
+    },
+    "chuo": {
+      "texture": "assets/textures/chuo_sobu.png",
+      "default_name": "JR East E235-0 - Chuo-Sobu Line",
+      "default_color": "FDD835",
+      "series": "E235-0"
+    },
+    "yokosuka": {
+      "texture": "assets/textures/yokosuka.png",
+      "default_name": "JR East E235-1000 - Yokosuka Line",
+      "default_color": "003FFF",
+      "series": "E235-1000"
+    }
+  },
+  "presets_file": "presets.json",
+  "normal_head_variant": {
+    "validated": true,
+    "front_token": "TCFN",
+    "back_token": "TCBN",
+    "changes": [
+      "头端第一扇客门使用正常门位 ±120",
+      "靠头窗使用普通 window/window_exterior/window_gls 于 ±80",
+      "不调用短 window_front 模块",
+      "head/head_exterior/head_gls/车头方向幕/头尾灯整体外移至 ±160"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "notes": "formation 使用 build_pack.py 支持的车厢代码；v4 内置预设默认采用正常长窗头车 TCFN/TCBN，原版短窗 TCF/TCB 仍可自定义使用。",
+  "presets": {
+    "yamanote_11": {
+      "name": "JR East E235-0 - Yamanote Line (11-car standard)",
+      "livery": "yamanote",
+      "formation": "TCFN,M,MP1F,T,M,MP2,T,M,MP1F,T,TCBN",
+      "note": "简化为作者现有普通车几何；3/9号单受电弓，6号双受电弓。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
+    },
+    "chuo_sobu_10": {
+      "name": "JR East E235-0 - Chuo-Sobu Line (10-car)",
+      "livery": "chuo",
+      "formation": "TCFN,MP1R,M,T,MP2,M,T,MP1R,M,TCBN",
+      "note": "2026年中央·总武缓行线10节形式；普通车几何简化。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
+    },
+    "yokosuka_basic_11": {
+      "name": "JR East E235-1000 - Yokosuka Line (11-car basic set)",
+      "livery": "yokosuka",
+      "formation": "TCFN,M,MP2,T,T,M,MP1F,T,M,MP1F,TCBN",
+      "note": "作者资源包没有双层Green Car几何，因此4/5号车仍使用普通T外形；3号双受电弓，7/10号单受电弓。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
+    },
+    "yokosuka_attached_4": {
+      "name": "JR East E235-1000 - Yokosuka Line (4-car attached set)",
+      "livery": "yokosuka",
+      "formation": "TCFN,M,MP2,TCBN",
+      "note": "增3号车双受电弓。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
+    }
+  }
+}
