@@ -1,5 +1,11 @@
 {
-  "format_version": 4,
+  "format_version": 5,
+  "source_version": "1.9",
+  "default_bogie": "new",
+  "bogies": {
+    "new": {"version": "1.9", "group": "bogie_standard", "elements": 148},
+    "old": {"version": "1.7", "group": "bogie_standard", "elements": 14, "override": "cars/bogies/old.json"}
+  },
   "minecraft_target": "1.20.1",
   "mtr_target": "3.2.2",
   "tokens": {

@@ -1,6 +1,6 @@
 {
   "format_version": 2,
-  "notes": "formation 使用 build_pack.py 支持的车厢代码；v4 内置预设默认采用正常长窗头车 TCFN/TCBN，原版短窗 TCF/TCB 仍可自定义使用。",
+  "notes": "内置预设采用正常长窗头车 TCFN/TCBN，自定义编组仍可使用原版短窗 TCF/TCB。每种编组均可选择新版或旧版转向架。",
   "presets": {
     "yamanote_11": {
       "name": "JR East E235-0 - Yamanote Line (11-car standard)",
@@ -18,7 +18,7 @@
       "name": "JR East E235-1000 - Yokosuka Line (11-car basic set)",
       "livery": "yokosuka",
       "formation": "TCFN,M,MP2,T,T,M,MP1F,T,M,MP1F,TCBN",
-      "note": "作者资源包没有双层Green Car几何，因此4/5号车仍使用普通T外形；3号双受电弓，7/10号单受电弓。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
+      "note": "原包 1.9 未注册双层 Green Car，因此4/5号车仍使用普通T外形；3号双受电弓，7/10号单受电弓。 默认使用已验证的正常长窗头车 TCFN/TCBN。"
     },
     "yokosuka_attached_4": {
       "name": "JR East E235-1000 - Yokosuka Line (4-car attached set)",

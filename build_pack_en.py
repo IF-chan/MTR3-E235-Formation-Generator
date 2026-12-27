@@ -11,6 +11,8 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
+from e235_bogies import BOGIES, DEFAULT_BOGIE, PACK_VERSION, apply_bogie, choose_bogie, default_train_id
+
 ROOT = Path(__file__).resolve().parent
 CARS = ROOT / "cars"
 ASSETS = ROOT / "assets"
@@ -134,7 +136,7 @@ def descendants(group: dict) -> list[str]:
     return result
 
 
-def merge_models(specs: list[CarSpec]) -> dict:
+def merge_models(specs: list[CarSpec], bogie: str = DEFAULT_BOGIE) -> dict:
     """Merge independent car BBModels into one MTR3 model for the consist."""
     unique_roles=[]
     for s in specs:
@@ -171,7 +173,7 @@ def merge_models(specs: list[CarSpec]) -> dict:
     merged["elements"]=merged_elements
     merged["outliner"]=[group_map[name] for name in group_order]
     merged.pop("groups", None)
-    return merged
+    return apply_bogie(merged, bogie)
 
 
 def keep_pantograph_part(part: dict, mode: str) -> bool:
@@ -248,7 +250,7 @@ def zip_directory(root: Path, output: Path):
 
 def build_pack(livery: str, formation: str|None, train_id: str, output: Path, name: str|None=None, color: str|None=None,
                description: str|None=None, pack_format: int=15, preset_id: str|None=None, reverse: bool=False,
-               include_sound: bool=True):
+               include_sound: bool=True, bogie: str=DEFAULT_BOGIE):
     presets=load_presets()
     preset=None
     if preset_id:
@@ -276,11 +278,13 @@ def build_pack(livery: str, formation: str|None, train_id: str, output: Path, na
         raise ValueError("Color must be a 6-digit RGB hex value, e.g. 003FFF")
     description=description or f"{liv['series']} formation: {canonical} | generated for MTR 3.2.2"
 
-    model=merge_models(specs)
+    model=merge_models(specs, bogie)
     props=build_properties(specs)
     panto_count=sum(2 if s.pantograph=="both" else 1 if s.pantograph in ("front","rear") else 0 for s in specs)
     formation_report={
-        "generator_version": 4,
+        "generator_version": 5,
+        "source_version": PACK_VERSION,
+        "bogie": bogie,
         "preset": preset_id,
         "livery": livery,
         "series": liv["series"],
@@ -325,11 +329,12 @@ def build_pack(livery: str, formation: str|None, train_id: str, output: Path, na
         (root / "formation.json").write_text(json.dumps(formation_report,ensure_ascii=False,indent=2),encoding="utf-8")
         (root / "FORMATION.txt").write_text(
             f"{name}\nID: {train_id}\nLivery: {livery}\nFormation: {canonical}\nCars: {len(specs)}\nPantographs: {panto_count}\n" +
+            f"E235 version: {PACK_VERSION}\nBogie: {bogie}\n" +
             ("Warnings:\n- " + "\n- ".join(warnings) + "\n" if warnings else ""), encoding="utf-8")
         zip_directory(root, output)
     return {"output": output, "cars": len(specs), "parts": len(props["parts"]), "groups": len(model.get("outliner",[])),
             "elements": len(model.get("elements",[])), "id":train_id, "name":name, "formation":canonical,
-            "pantographs":panto_count, "warnings":warnings, "preset":preset_id}
+            "pantographs":panto_count, "warnings":warnings, "preset":preset_id, "bogie":bogie}
 
 
 def print_tokens():
@@ -351,9 +356,9 @@ def print_presets():
         print(f"    {p['livery']}: {p['formation']}")
 
 
-def interactive():
+def interactive(bogie=None):
     presets=load_presets()
-    print("\nMTR3 E235 Formation & Resource-Pack Generator")
+    print(f"\nMTR3 E235 v{PACK_VERSION} Formation & Resource-Pack Generator")
     print("-----------------------------------")
     preset_keys=list(presets)
     print("0) Custom formation")
@@ -375,17 +380,20 @@ def interactive():
         formation=input("Enter a formation, e.g. TCFN,M,MP2,TCBN: ").strip()
         if not formation: raise ValueError("Formation cannot be empty")
     specs=parse_formation(formation)
-    default_id=f"e235_{livery}_{len(specs)}car_{preset_id or 'custom'}"
+    if bogie is None:
+        bogie=choose_bogie("Bogies: 1) New (1.9)  2) Old (1.7) [1]: ", "Enter 1 or 2.")
+    default_id=default_train_id(livery, len(specs), preset_id, bogie)
     train_id=input(f"Resource ID [{default_id}]: ").strip() or default_id
     custom_name=input("Display name [press Enter for the default]: ").strip() or None
     rev=(input("Reverse the entire train? [y/N]: ").strip().lower() in ("y","yes","1","\u662f"))
     out_name=input(f"Output ZIP filename [{train_id}.zip]: ").strip() or f"{train_id}.zip"
     if not out_name.lower().endswith(".zip"): out_name += ".zip"
-    return livery,formation,train_id,DEFAULT_OUTPUT_DIR/out_name,custom_name,preset_id,rev
+    return livery,formation,train_id,DEFAULT_OUTPUT_DIR/out_name,custom_name,preset_id,rev,bogie
 
 
 def main():
     ap=argparse.ArgumentParser(description="Generate a complete MTR3 E235 resource-pack ZIP")
+    ap.add_argument("--bogie", choices=BOGIES, help="Bogie model: new (1.9, default) or old (1.7)")
     ap.add_argument("--preset", help="Preset ID from presets.json")
     ap.add_argument("--list-presets", action="store_true")
     ap.add_argument("--list-tokens", action="store_true")
@@ -407,7 +415,7 @@ def main():
             print_tokens(); return
         any_cli = any([args.preset,args.livery,args.formation,args.train_id,args.output,args.name,args.color,args.description,args.reverse,args.no_sound])
         if not any_cli:
-            livery,formation,train_id,output,name,preset_id,reverse=interactive()
+            livery,formation,train_id,output,name,preset_id,reverse,bogie=interactive(args.bogie)
             color=None; description=None; pack_format=15; include_sound=True
         else:
             preset_id=args.preset
@@ -421,13 +429,15 @@ def main():
                     ap.error("custom CLI mode requires --livery and --formation (or use --preset)")
                 livery=args.livery; formation=args.formation
             specs=parse_formation(formation)
-            default_id=f"e235_{livery}_{len(specs)}car_{preset_id or 'custom'}"
+            bogie=args.bogie or DEFAULT_BOGIE
+            default_id=default_train_id(livery, len(specs), preset_id, bogie)
             train_id=args.train_id or default_id
             output=Path(args.output) if args.output else DEFAULT_OUTPUT_DIR/f"{sanitize_id(train_id)}.zip"
             name,color,description,pack_format=args.name,args.color,args.description,args.pack_format
             reverse=args.reverse; include_sound=not args.no_sound
-        info=build_pack(livery,formation,train_id,Path(output),name,color,description,pack_format,preset_id,reverse,include_sound)
+        info=build_pack(livery,formation,train_id,Path(output),name,color,description,pack_format,preset_id,reverse,include_sound,bogie=bogie)
         print("\nGeneration complete:")
+        print("  Bogies: " + ("Old (1.7)" if bogie == "old" else "New (1.9)"))
         print(f"  {info['output']}")
         print(f"  ID: {info['id']}")
         print(f"  Formation: {info['formation']}")

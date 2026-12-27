@@ -142,62 +142,6 @@
         ]
       ],
       "whitelisted_cars": "",
-      "blacklisted_cars": ""
-    },
-    {
-      "name": "display_interior",
-      "stage": "INTERIOR",
-      "mirror": true,
-      "skip_rendering_if_too_far": false,
-      "door_offset": "NONE",
-      "render_condition": "ALL",
-      "positions": [
-        [
-          -0.0,
-          40.0
-        ],
-        [
-          -0.0,
-          -40.0
-        ],
-        [
-          -0.0,
-          120.0
-        ],
-        [
-          -0.0,
-          -120.0
-        ]
-      ],
-      "whitelisted_cars": "",
-      "blacklisted_cars": ""
-    },
-    {
-      "name": "display_interior",
-      "stage": "TEXT_ONLY",
-      "mirror": false,
-      "skip_rendering_if_too_far": false,
-      "door_offset": "NONE",
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          40.0
-        ],
-        [
-          0.0,
-          -40.0
-        ],
-        [
-          0.0,
-          120.0
-        ],
-        [
-          0.0,
-          -120.0
-        ]
-      ],
-      "whitelisted_cars": "",
       "blacklisted_cars": "",
       "display": {
         "x_padding": 0.0,
@@ -213,7 +157,7 @@
     },
     {
       "name": "display_interior",
-      "stage": "TEXT_ONLY",
+      "stage": "INTERIOR",
       "mirror": true,
       "skip_rendering_if_too_far": false,
       "door_offset": "NONE",
@@ -252,7 +196,7 @@
     },
     {
       "name": "display_interior_dest",
-      "stage": "TEXT_ONLY",
+      "stage": "INTERIOR",
       "mirror": false,
       "skip_rendering_if_too_far": false,
       "door_offset": "NONE",
@@ -291,7 +235,7 @@
     },
     {
       "name": "display_interior_dest",
-      "stage": "TEXT_ONLY",
+      "stage": "INTERIOR",
       "mirror": true,
       "skip_rendering_if_too_far": false,
       "door_offset": "NONE",
@@ -842,38 +786,6 @@
         ]
       ],
       "whitelisted_cars": "",
-      "blacklisted_cars": ""
-    },
-    {
-      "name": "display_exterior",
-      "stage": "EXTERIOR",
-      "mirror": true,
-      "skip_rendering_if_too_far": false,
-      "door_offset": "NONE",
-      "render_condition": "ALL",
-      "positions": [
-        [
-          -0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "",
-      "blacklisted_cars": ""
-    },
-    {
-      "name": "display_exterior",
-      "stage": "TEXT_ONLY",
-      "mirror": false,
-      "skip_rendering_if_too_far": false,
-      "door_offset": "NONE",
-      "render_condition": "ALL",
-      "positions": [
-        [
-          0.0,
-          0.0
-        ]
-      ],
-      "whitelisted_cars": "",
       "blacklisted_cars": "",
       "display": {
         "x_padding": 0.0375,
@@ -889,7 +801,7 @@
     },
     {
       "name": "display_exterior",
-      "stage": "TEXT_ONLY",
+      "stage": "EXTERIOR",
       "mirror": true,
       "skip_rendering_if_too_far": false,
       "door_offset": "NONE",
